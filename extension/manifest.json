@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "tiketApp – import tiketů",
+  "version": "0.1.0",
+  "description": "Import tiketů z Tipsportu, Betana a Fortuny do tiketApp.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.tipsport.cz/*",
+    "*://*.betano.cz/*",
+    "*://*.ifortuna.cz/*",
+    "http://127.0.0.1:15555/*",
+    "http://localhost:15555/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "tiketApp – nastavení"
+  },
+  "options_ui": {
+    "page": "options.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "logo-purple.png",
+        "redlive_v.png",
+        "upcoming-icon.png",
+        "future-match-icon.png",
+        "tipsport-logo.png",
+        "betano-logo.png"
+      ],
+      "matches": [
+        "*://*.tipsport.cz/*",
+        "*://*.betano.cz/*"
+      ]
+    },
+    {
+      "resources": [
+        "upcoming-icon.png",
+        "future-match-icon.png",
+        "tipsport-logo.png",
+        "betano-logo.png"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
